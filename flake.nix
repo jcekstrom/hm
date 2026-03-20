@@ -7,28 +7,28 @@
   description = "jcekstrom system configurations";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-25.11";
+      url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nix-darwin = {
-      url = "github:nix-darwin/nix-darwin/nix-darwin-25.11";
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
     nixvim = {
-      url = "github:nix-community/nixvim/nixos-25.11";
+      url = "github:nix-community/nixvim/nixos-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nixvim-config = {
-      url = "github:jcekstrom/nixvim-config/nixos-25.11";
+      url = "github:jcekstrom/nixvim-config";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -57,7 +57,7 @@
     }:
     let
       # Helper: build unstable pkgs for a given system
-      unstableFor = system: import nixpkgs-unstable { inherit system; };
+      unstableFor = system: import nixpkgs-unstable { inherit system; config.allowUnfree = true; };
 
       # extraSpecialArgs shared by all home-manager configurations
       hmSpecialArgs =
@@ -80,7 +80,10 @@
           system = "x86_64-linux";
           specialArgs = { inherit inputs; };
           modules = [
-            { nixpkgs.config.allowUnfree = true; }
+            {
+              nixpkgs.config.allowUnfree = true;
+              nixpkgs.config.permittedInsecurePackages = [ "electron-39.8.10" ];
+            }
             ./hosts/ora/default.nix
             {
               home-manager = {
@@ -202,7 +205,7 @@
           home-manager.lib.homeManagerConfiguration {
             inherit pkgs;
             modules = [ ./home ];
-            extraSpecialArgs = (hmSpecialArgs system) // { inherit userinfo; };
+            extraSpecialArgs = (hmSpecialArgs system ) // { inherit userinfo; };
           };
 
         "ssm-user" =

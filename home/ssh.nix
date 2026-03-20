@@ -4,140 +4,151 @@
     enable = true;
     enableDefaultConfig = false;
 
-    matchBlocks = {
+    # ~/.ssh/config.host is a hand-editable, non-Nix-managed file.
+    # It is included first so host-specific overrides take priority.
+    includes = [ "~/.ssh/config.host" ];
+
+    settings = {
       "jce.github.com" = {
-        hostname = "github.com";
-        user = "git";
-        identityFile = "~/.ssh/ssh-jcekstrom.pub";
-        identitiesOnly = true;
-        forwardAgent = false;
+        HostName = "github.com";
+        User = "git";
+        IdentityFile = "~/.ssh/ssh-jcekstrom.pub";
+        IdentitiesOnly = true;
+        ForwardAgent = false;
       };
 
       "xc.github.com" = {
-        hostname = "github.com";
-        user = "git";
-        identityFile = "~/.ssh/ssh-xumo-ghec.pub";
-        identitiesOnly = true;
-        forwardAgent = false;
+        HostName = "github.com";
+        User = "git";
+        IdentityFile = "~/.ssh/ssh-xumo-ghec.pub";
+        IdentitiesOnly = true;
+        ForwardAgent = false;
       };
 
       "xumo.github.com github.com" = {
-        hostname = "github.com";
-        user = "git";
-        identityFile = "~/.ssh/ssh-xumo-ed25519.pub";
-        identitiesOnly = true;
-        forwardAgent = false;
+        HostName = "github.com";
+        User = "git";
+        IdentityFile = "~/.ssh/ssh-xumo-ed25519.pub";
+        IdentitiesOnly = true;
+        ForwardAgent = false;
       };
 
       "xumo jekxumo" = {
-        hostname = "RESML-CT2334DN6X.local";
-        user = "jekstr928@cable.comcast.com";
-        identityFile = "~/.ssh/ssh-xumo-ed25519.pub";
-        forwardAgent = true;
+        HostName = "RESML-CT2334DN6X.local";
+        User = "jekstr928@cable.comcast.com";
+        IdentityFile = "~/.ssh/ssh-xumo-ed25519.pub";
+        ForwardAgent = true;
       };
 
       "homeassistant" = {
-        hostname = "homeassistant.local";
-        user = "root";
-        forwardAgent = true;
+        HostName = "homeassistant.local";
+        User = "root";
+        ForwardAgent = true;
       };
 
       "dev" = {
-        hostname = "dev.local";
-        user = "jce";
-        identityFile = "~/.ssh/ssh-xumo.pub";
-        forwardAgent = true;
-        dynamicForwards = [{ port = 60777; }];
+        HostName = "dev.local";
+        User = "jce";
+        IdentityFile = "~/.ssh/ssh-xumo.pub";
+        ForwardAgent = true;
+        DynamicForward = [{ port = 60777; }];
       };
 
       "xumo-dev" = {
-        hostname = "54.226.42.189";
-        user = "admin";
-        identityFile = "~/.ssh/ssh-xumo-dev.pub";
-        forwardAgent = true;
+        HostName = "54.226.42.189";
+        User = "admin";
+        IdentityFile = "~/.ssh/ssh-xumo-dev.pub";
+        ForwardAgent = true;
       };
 
       "xumo-aws" = {
-        hostname = "54.84.220.240";
-        user = "jce";
-        identityFile = "~/.ssh/ssh-xumo.pub";
-        forwardAgent = true;
-        localForwards = [{ bind.port = 8888; host.address = "127.0.0.1"; host.port = 8888; }];
+        HostName = "54.84.220.240";
+        User = "jce";
+        IdentityFile = "~/.ssh/ssh-xumo.pub";
+        ForwardAgent = true;
+        LocalForward = [{ bind.port = 8888; host.address = "127.0.0.1"; host.port = 8888; }];
       };
 
       "centos" = {
-        hostname = "35.245.91.209";
-        user = "jce";
-        identityFile = "~/.ssh/ssh-xumo.pub";
-        forwardAgent = true;
+        HostName = "35.245.91.209";
+        User = "jce";
+        IdentityFile = "~/.ssh/ssh-xumo.pub";
+        ForwardAgent = true;
       };
 
       "storage storage.local synology synology.local" = {
-        user = "jce";
-        identityFile = "~/.ssh/ssh-personal.pub";
-        forwardAgent = true;
+        User = "jce";
+        IdentityFile = "~/.ssh/ssh-personal.pub";
+        ForwardAgent = true;
       };
 
       "x1vm" = {
-        user = "jce";
-        identityFile = "~/.ssh/ssh-personal.pub";
-        forwardAgent = true;
+        User = "jce";
+        IdentityFile = "~/.ssh/ssh-personal.pub";
+        ForwardAgent = true;
       };
 
       "ekstech" = {
-        hostname = "git.ekstech.net";
-        port = 922;
-        user = "jce";
-        identityFile = "~/.ssh/ssh-xumo.pub";
-        forwardAgent = true;
-        dynamicForwards = [{ port = 60777; }];
+        HostName = "git.ekstech.net";
+        Port = 922;
+        User = "jce";
+        IdentityFile = "~/.ssh/ssh-xumo.pub";
+        ForwardAgent = true;
+        DynamicForward = [{ port = 60777; }];
       };
 
       "hahaw" = {
-        hostname = "hahaw.tailf53a98.ts.net";
-        user = "jce";
-        identityFile = "~/.ssh/ssh-xumo.pub";
-        forwardAgent = true;
+        HostName = "hahaw.tailf53a98.ts.net";
+        User = "jce";
+        IdentityFile = "~/.ssh/ssh-xumo.pub";
+        ForwardAgent = true;
+      };
+
+      "route" = {
+        HostName = "route.tailf53a98.ts.net";
+        User = "jce";
+        IdentityFile = "~/.ssh/ssh-jcekstrom.pub";
+        ForwardAgent = true;
       };
 
       "honu honu.ekstech.net" = {
-        hostname = "ha.haw.eksfam.org";
-        port = 60777;
-        user = "jce";
-        identityFile = "~/.ssh/ssh-xumo.pub";
-        forwardAgent = true;
+        HostName = "ha.haw.eksfam.org";
+        Port = 60777;
+        User = "jce";
+        IdentityFile = "~/.ssh/ssh-xumo.pub";
+        ForwardAgent = true;
       };
 
       "ha.local" = {
-        user = "root";
-        identityFile = "~/.ssh/ssh-personal.pub";
-        forwardAgent = true;
+        User = "root";
+        IdentityFile = "~/.ssh/ssh-jcekstrom.pub";
+        ForwardAgent = true;
       };
 
       "ha-ekstech-net" = {
-        user = "root";
-        identityFile = "~/.ssh/ssh-personal.pub";
-        forwardAgent = true;
+        User = "root";
+        IdentityFile = "~/.ssh/ssh-personal.pub";
+        ForwardAgent = true;
       };
 
       "captions" = {
-        hostname = "18.144.49.139";
-        user = "ubuntu";
-        identityFile = "~/.ssh/ssh-captions.pub";
-        forwardAgent = true;
+        HostName = "18.144.49.139";
+        User = "ubuntu";
+        IdentityFile = "~/.ssh/ssh-captions.pub";
+        ForwardAgent = true;
       };
 
       "*" = {
-        forwardAgent = true;
-        serverAliveInterval = 0;
-        serverAliveCountMax = 3;
-        compression = false;
-        addKeysToAgent = "yes";
-        hashKnownHosts = false;
-        userKnownHostsFile = "~/.ssh/known_hosts";
-        controlMaster = "no";
-        controlPath = "~/.ssh/master-%r@%n:%p";
-        controlPersist = "no";
+        ForwardAgent = true;
+        ServerAliveInterval = 0;
+        ServerAliveCountMax = 3;
+        Compression = false;
+        AddKeysToAgent = "yes";
+        HashKnownHosts = false;
+        UserKnownHostsFile = "~/.ssh/known_hosts";
+        ControlMaster = "no";
+        ControlPath = "~/.ssh/master-%r@%n:%p";
+        ControlPersist = "no";
       };
     };
   };

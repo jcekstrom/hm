@@ -43,7 +43,7 @@
             '';
             showSignature = "append";
           };
-          passwordCommand = "bw get password af0b0524-c372-424b-b7f3-b0b800fc5174";
+          passwordCommand = "rbw get af0b0524-c372-424b-b7f3-b0b800fc5174";
           smtp = {
             host = "mail.ekstrom.org";
           };
@@ -75,7 +75,7 @@
             '';
             showSignature = "append";
           };
-					#passwordCommand = "bw get password af0b0524-c372-424b-b7f3-b0b800fc5174";
+					#passwordCommand = "rbw get af0b0524-c372-424b-b7f3-b0b800fc5174";
           userName = "jcekstrom@gmail.com";
         };
         ekstech = {
@@ -115,7 +115,7 @@
             '';
             showSignature = "append";
           };
-          passwordCommand = "bw get password 77f82336-9c67-47a4-b7d3-ae2d01307340";
+          passwordCommand = "rbw get 77f82336-9c67-47a4-b7d3-ae2d01307340";
           smtp = {
             host = "moose.mxrouting.net";
           };
@@ -158,7 +158,7 @@
             '';
             showSignature = "append";
           };
-          passwordCommand = "bw get password 58096753-9c17-44c8-92cd-aeb500036755";
+          passwordCommand = "rbw get 58096753-9c17-44c8-92cd-aeb500036755";
           smtp = {
             host = "moose.mxrouting.net";
           };
@@ -204,7 +204,7 @@
             '';
             showSignature = "append";
           };
-          passwordCommand = "bw get password 8b527369-ef83-4ef0-b5bc-afcd0136f1ac";
+          passwordCommand = "rbw get 8b527369-ef83-4ef0-b5bc-afcd0136f1ac";
           smtp = {
             host = "moose.mxrouting.net";
           };

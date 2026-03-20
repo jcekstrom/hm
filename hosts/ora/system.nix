@@ -67,6 +67,28 @@
     networkmanager = {
       enable = true;
       plugins = [ pkgs.networkmanager-l2tp ];
+      ensureProfiles.profiles = {
+        # Your Tiiny Pocket USB Ethernet adapter
+        tiiny-pocket = {
+          connection = {
+            id = "Tiiny-Pocket";
+            type = "ethernet";
+            interface-name = "enp195s0f4u1";
+            autoconnect = true;
+          };
+          ipv4 = {
+            method = "auto";
+            never-default = true;
+          };
+          ipv6 = {
+            method = "auto";
+            never-default = true;
+          };
+        };
+      };
+    };
+    hosts = {
+      "192.168.10.15" = [ "openai.api.tiiny" "anthropic.api.tiiny" "ollama.api.tiiny" "api.tiiny" ];
     };
   };
 
@@ -175,7 +197,6 @@
     wayland-utils
     wget
     wl-clipboard
-    claude-code
 
     # L2TP VPN
     networkmanager-l2tp
@@ -194,8 +215,21 @@
   services.openssh.enable = true;
   services.tailscale.enable = true;
 
+  # Enable greetd
+  services.greetd = {
+    enable = true;
+    settings = {
+      default_session = {
+        # Command to start tuigreet
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd Hyprland";
+        user = "greeter";
+      };
+    };
+  };
+
+
   networking.firewall = {
-    allowedTCPPorts = [ 8080 24800 ];
+    allowedTCPPorts = [ 24800 ];
     allowedTCPPortRanges = [ { from = 8000; to = 8999; } ];
     allowedUDPPorts = [ 24800 ];
   };

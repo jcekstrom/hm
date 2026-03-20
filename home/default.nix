@@ -1,4 +1,7 @@
 { inputs, userinfo, pkgs, system, unstable, ... }:
+let
+  lib = pkgs.lib;
+in
 {
   imports = [
 	  ./accounts.nix
@@ -47,10 +50,11 @@
 			pkgs.jira-cli-go
 			pkgs.joplin
 			unstable.jujutsu
-			unstable.opencode
+      # unstable.opencode
 			pkgs.pandoc
+			pkgs.procps
 			pkgs.pstree
-			pkgs.python314
+			pkgs.python313
 			pkgs.python313Packages.pip
 			pkgs.python313Packages.ipython
       #pkgs.python314Packages.oauth2
@@ -61,7 +65,12 @@
 			pkgs.w3m
 			pkgs.wget
 			inputs.nixvim-config.packages.${system}.default
+      pkgs.slack
       pkgs.claude-code
+
+      pkgs.jiratui
+      #pkgs.go-jira
+      pkgs.nodejs_26
 		];
 
 		# Home Manager is pretty good at managing dotfiles. The primary way to manage
@@ -170,7 +179,7 @@
 	programs = {
 		home-manager.enable = true;
 
-    ghostty = {
+    ghostty = lib.mkIf (!lib.hasSuffix "darwin" system) {
       enable = true;
       enableBashIntegration = true;
       installBatSyntax = true;
@@ -196,20 +205,6 @@
           "super+v=paste_from_clipboard"
           "ctrl+k=reset"
           "shift+enter=text:\\x1b\\r"
-        ];
-      };
-      themes.omarchy = {
-        background = "#1a1b26";
-        foreground = "#a9b1d6";
-        selection-background = "#2f3549";
-        selection-foreground = "#1a1b26";
-        palette = [
-          "0=#1a1b26"  "1=#c0caf5"  "2=#9ece6a"  "3=#0db9d7"
-          "4=#2ac3de"  "5=#bb9af7"  "6=#b4f9f8"  "7=#a9b1d6"
-          "8=#444b6a"  "9=#c0caf5"  "10=#9ece6a" "11=#0db9d7"
-          "12=#2ac3de" "13=#bb9af7" "14=#b4f9f8" "15=#d5d6db"
-          "16=#a9b1d6" "17=#f7768e" "18=#16161e" "19=#2f3549"
-          "20=#787c99" "21=#cbccd1"
         ];
       };
     };
@@ -316,6 +311,14 @@ bw_unlock () {
   fi
 }
 
+bw_unlock () {
+  if ! bw unlock --check; then
+    export BW_SESSION=`bw unlock --raw`
+    tmux set-environment -g BW_SESSION $BW_SESSION
+  fi
+}
+
+
 function prompt_command() {
   if [[ -n "''${TMUX}" ]]; then
     eval "$(tmux show-environment -s)"
@@ -341,6 +344,7 @@ PROMPT_COMMAND=prompt_command
       '';
 
       shellAliases = {
+        jira = "JIRA_API_TOKEN=$(rbw get -f JIRA_API_TOKEN atlassian.com) jira";
         vim = "nvim";
         vi = "nvim";
         vimdiff = "nvim -d";
@@ -386,7 +390,7 @@ PROMPT_COMMAND=prompt_command
       settings = {
         email = "joey@ekstrom.org";
         lock_timeout = 28800;
-        pinentry = pkgs.pinentry-qt;
+        pinentry = pkgs.pinentry-tty;
       };
     };
 

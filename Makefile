@@ -6,7 +6,7 @@
 
 # NixOS: Framework 13 AMD (ora)
 switch-ora:
-	sudo nixos-rebuild switch --flake .#ora
+	sudo nixos-rebuild switch --override-input nixvim-config /home/jce/src/nix/nixvim-config --flake .#ora
 
 # nix-darwin: macOS work laptop
 switch-mac:
@@ -14,7 +14,8 @@ switch-mac:
 
 # Standalone home-manager: primary Linux user
 switch-hm:
-	nix run github:nix-community/home-manager/release-25.11 -- switch -b old --flake .#jce
+	nix run github:nix-community/home-manager/release-26.05 -- switch --flake .#jce
+	#nix run github:nix-community/home-manager/release-26.05 -- --override-input nixvim-config /home/jce/src/nix/nixvim-config switch -b old --flake .#jce
 
 # Standalone home-manager: AWS SSM user
 switch-ssm:

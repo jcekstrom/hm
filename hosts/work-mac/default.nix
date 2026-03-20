@@ -40,4 +40,10 @@
     curl
     git
   ];
+
+  # Declare the work account so home-manager can resolve home.homeDirectory
+  # from users.users.<name>.home (set automatically by home-manager's nixos/common.nix).
+  users.users."jekstr928@cable.comcast.com" = {
+    home = "/Users/jekstr928@cable.comcast.com";
+  };
 }
