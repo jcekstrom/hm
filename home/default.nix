@@ -50,7 +50,6 @@ in
 			pkgs.jira-cli-go
 			pkgs.joplin
 			unstable.jujutsu
-      # unstable.opencode
 			pkgs.pandoc
 			pkgs.procps
 			pkgs.pstree
@@ -65,7 +64,6 @@ in
 			pkgs.wget
 			inputs.nixvim-config.packages.${system}.default
       pkgs.slack
-      pkgs.claude-code
 
       pkgs.jiratui
       #pkgs.go-jira

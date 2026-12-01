@@ -274,11 +274,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796148809,
-        "narHash": "sha256-jejfMIYt5LqXR0KNsKsKAPJsOFlogo9C0OEknJNwmtg=",
+        "lastModified": 1796162190,
+        "narHash": "sha256-pv8A3K4XPoVSGcjZ6cdkiizxQTrK0QayGO/DC3JQTbE=",
         "owner": "jcekstrom",
         "repo": "nixvim-config",
-        "rev": "1f04bfc3515ea504e18a8349676743e72b4904b6",
+        "rev": "a1e885cc13ca03e73ab752378eb61d898be4c929",
         "type": "github"
       },
       "original": {
