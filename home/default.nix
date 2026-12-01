@@ -59,7 +59,6 @@ in
 			pkgs.python313Packages.ipython
       #pkgs.python314Packages.oauth2
 			pkgs.ripgrep
-			pkgs.silver-searcher
 			pkgs.tig
 			pkgs.tmux
 			pkgs.w3m
@@ -282,7 +281,7 @@ in
       };
     };
     alot = {
-      enable = true;
+      enable = !pkgs.stdenv.hostPlatform.isDarwin;
     };
     neomutt = {
       enable = true;
@@ -310,14 +309,6 @@ bw_unlock () {
     tmux set-environment -g BW_SESSION $BW_SESSION
   fi
 }
-
-bw_unlock () {
-  if ! bw unlock --check; then
-    export BW_SESSION=`bw unlock --raw`
-    tmux set-environment -g BW_SESSION $BW_SESSION
-  fi
-}
-
 
 function prompt_command() {
   if [[ -n "''${TMUX}" ]]; then
@@ -474,10 +465,6 @@ PROMPT_COMMAND=prompt_command
         expireDuplicatesFirst = true;
         ignorePatterns = [ "rm *" "ps *" "ls *" ];
       };
-      initExtra = ''
-      '';
-      initExtraFirst = ''
-      '';
       loginExtra = ''
       '';
       prezto = {

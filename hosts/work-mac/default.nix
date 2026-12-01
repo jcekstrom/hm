@@ -8,6 +8,8 @@
 
   networking.hostName = "RESML-CT2334DN6X";
 
+  system.primaryUser = "jekstr928@cable.comcast.com";
+
   # linux-builder — lightweight aarch64-linux VM used by Nix to build Linux
   # derivations natively on Apple Silicon (no cross-compilation overhead).
   # Required for: nix build .#packages.aarch64-linux.lima-vm-img

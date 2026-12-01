@@ -7,29 +7,31 @@
   description = "jcekstrom system configurations";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nix-darwin = {
-      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
     nixvim = {
-      url = "github:nix-community/nixvim/nixos-26.05";
+      url = "github:nix-community/nixvim/nixos-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nixvim-config = {
       url = "github:jcekstrom/nixvim-config";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs-unstable.follows = "nixpkgs-unstable";
+      inputs.nixvim.follows = "nixvim";
     };
 
     nixos-lima = {
@@ -82,7 +84,6 @@
           modules = [
             {
               nixpkgs.config.allowUnfree = true;
-              nixpkgs.config.permittedInsecurePackages = [ "electron-39.8.10" ];
             }
             ./hosts/ora/default.nix
             {
@@ -227,11 +228,6 @@
           };
       };
 
-      # ------------------------------------------------------------------ #
-      # Package outputs — Lima VM qcow2 images
-      # Build x86_64 on ora:   make build-lima-x86_64
-      # Build aarch64 on Mac:  make build-lima-aarch64
-      # ------------------------------------------------------------------ #
       # ------------------------------------------------------------------ #
       # Package outputs — Lima VM qcow2 images
       # Only aarch64 is exposed as a flake output (built on Mac via linux-builder).
